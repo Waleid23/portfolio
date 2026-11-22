@@ -54,15 +54,15 @@ const artifacts = [
   },
   {
     number: 5,
-    title: "SubTrack",
+    title: "Sorz",
     status: "In Progress",
-    summary: "A web app for tracking subscriptions, free trials, spending, and shared plans.",
+    summary: "A subscription tracker that splits the cost of shared plans between people.",
     what:
-      "A subscription tracker web app for tracking subscriptions, free trials, spending, and shared plans split with friends. Built with Next.js, Supabase, and Vercel.",
-    idea: "Help people see everything they pay for in one place, catch free trials before they turn into charges, and split shared plans with friends.",
-    link: "https://github.com/Waleid23/subtrack",
+      "A subscription tracker web app that splits the cost of shared plans, like family or group subscriptions, between people. A solo 5-week moonshot project, with show and tell on Dec 7. Built with Next.js, Supabase, and Vercel.",
+    idea: "Make shared subscriptions easy to split, so everyone on a family or group plan knows what they owe.",
+    link: ["https://sorz-eight.vercel.app", "https://github.com/Waleid23/sorz"],
     progress:
-      "A subscription tracker web app for tracking subscriptions, free trials, spending, and shared plans split with friends. This week I picked the idea, asked potential users what they pay for and what bothers them, chose the stack (Next.js, Supabase, Vercel), and wrote a plan broken into weekly pieces.",
+      "Week 1 of 5: planned the project (PLAN.md, CLAUDE.md, LOG.md). Week 2 of 5 so far: scaffolded the Next.js app with TypeScript, Tailwind, ESLint, and Prettier; connected Supabase with secure keys kept out of git; and deployed it live on Vercel. Next up: the subscriptions database with row-level security, user accounts, and adding subscriptions.",
     reflection: "",
   },
 ];
@@ -115,13 +115,18 @@ function openModal(i) {
   const linkEl = document.getElementById("modal-link");
   linkEl.textContent = "";
   linkEl.classList.remove("empty");
-  if (a.link) {
-    const anchor = document.createElement("a");
-    anchor.href = a.link;
-    anchor.target = "_blank";
-    anchor.rel = "noopener";
-    anchor.textContent = a.link;
-    linkEl.appendChild(anchor);
+  // `link` can be one URL or a list of URLs (e.g. live site + repo)
+  const links = [].concat(a.link || []);
+  if (links.length) {
+    links.forEach((url, j) => {
+      if (j > 0) linkEl.appendChild(document.createElement("br"));
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.target = "_blank";
+      anchor.rel = "noopener";
+      anchor.textContent = url;
+      linkEl.appendChild(anchor);
+    });
   } else {
     linkEl.textContent = "Not available yet.";
     linkEl.classList.add("empty");

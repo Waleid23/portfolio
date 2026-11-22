@@ -102,13 +102,13 @@
 
 ---
 
-# Build Log: Artifact 5 (SubTrack) — In Progress
+# Build Log: Artifact 5 (Sorz, formerly SubTrack) — Week 1
 
 **AI used:** Claude Code (in the terminal)
 
 ## What I did so far
 
-1. **Picked an idea.** I chose SubTrack, a subscription tracker web app for tracking subscriptions, free trials, spending, and shared plans split with friends.
+1. **Picked an idea.** I chose a subscription tracker web app for tracking subscriptions, free trials, spending, and shared plans split with friends.
 
 2. **Asked potential users first.** I asked people what they pay for and what bothers them about keeping track of it.
 
@@ -116,10 +116,39 @@
 
 4. **Wrote a plan.** I broke the work into weekly pieces.
 
-5. **Updated the portfolio.** I replaced the AI Study Assistant placeholder (Artifact 5) with the SubTrack card in `script.js`, set it to In Progress, and added a progress note that shows in the details popup until the reflection is written.
+5. **Updated the portfolio.** I replaced the AI Study Assistant placeholder (Artifact 5) with the Artifact 5 card in `script.js`, set it to In Progress, and added a progress note that shows in the details popup until the reflection is written.
 
 ## Next steps
 - Build the first weekly piece of the plan.
 
 ## Link
-- Repo: https://github.com/Waleid23/subtrack
+- Repo: https://github.com/Waleid23/sorz
+
+---
+
+# Build Log: Artifact 5 (Sorz) — Week 2 of 5
+
+**AI used:** Claude Code (in the terminal)
+
+Renamed the project from SubTrack to Sorz. Sorz is a subscription tracker that splits the cost of shared plans (like family or group subscriptions) between people. Solo 5-week moonshot project, show and tell on Dec 7.
+
+## What I did so far
+
+1. **Week 1: planning.** Wrote PLAN.md, CLAUDE.md, and LOG.md in the Sorz repo.
+
+2. **Scaffolded the app.** Set up Next.js with TypeScript, Tailwind, ESLint, and Prettier.
+
+3. **Connected Supabase.** Kept the secure keys out of git.
+
+4. **Deployed on Vercel.** The app is live.
+
+5. **Updated the portfolio.** Renamed the Artifact 5 card to Sorz in `script.js`, updated its description and progress note, and added both the live site and repo links (the details popup now supports more than one link).
+
+## Next steps
+- Subscriptions database with row-level security
+- User accounts
+- Adding subscriptions
+
+## Links
+- Live site: https://sorz-eight.vercel.app
+- Repo: https://github.com/Waleid23/sorz
