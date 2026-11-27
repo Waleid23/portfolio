@@ -175,6 +175,20 @@ Renamed the project from SubTrack to Sorz. Sorz is a subscription tracker that s
 
 7. **Updated the portfolio.** Added week 3 to the Artifact 5 progress note in `script.js`.
 
+## How I tested row-level security
+
+Row-level security is the database rule that each person can only see and change their own subscriptions. I wanted proof that it actually works, so there's a test in the Sorz repo (`npm run test:rls`) that tries to break it on the real database:
+
+1. It logs in as two test users, Person 1 and Person 2, plus a visitor who isn't logged in. It uses the same public connection the app uses, with no admin access.
+2. Each user creates a throwaway test subscription.
+3. As a control, it checks that Person 1 *can* see and edit their own subscription, so the test can't pass just because nothing works.
+4. Then Person 2 tries to see, edit, and delete Person 1's subscription, create one in Person 1's name, and hand their own subscription over to Person 1. The logged-out visitor tries to see, create, and edit subscriptions too.
+5. Every one of those attempts has to fail. Then the test deletes its test subscriptions.
+
+**Result:** all 12 checks pass. Each user only ever sees their own subscriptions, and every attempt to touch someone else's is blocked.
+
+To make sure the test would actually catch a problem, I also ran it with "Person 2" logged in as Person 1 (the same person, so access is allowed). The 5 cross-user checks failed, which shows the test notices when someone can reach data that isn't theirs.
+
 ## Next steps
 - Dashboard with monthly and yearly totals and spending by category
 - Calendar of upcoming renewals
