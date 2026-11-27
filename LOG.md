@@ -152,3 +152,34 @@ Renamed the project from SubTrack to Sorz. Sorz is a subscription tracker that s
 ## Links
 - Live site: https://sorz-eight.vercel.app
 - Repo: https://github.com/Waleid23/sorz
+
+---
+
+# Build Log: Artifact 5 (Sorz) — Week 3 of 5
+
+**AI used:** Claude Code (in the terminal)
+
+## What I did this week
+
+1. **Database with row-level security.** Set up the tables for subscriptions, shared plans, and reminders. Every table has security rules so each user can only see and change their own data. Loaded test data for two test users.
+
+2. **User accounts.** Sign up, log in, and log out with email and password. Logged-out visitors are sent to the login page.
+
+3. **Phone-first app layout.** Bottom navigation (Home, Subs, Calendar, Shared, Settings) designed for a phone screen first, with large tap targets and dark mode.
+
+4. **Adding subscriptions.** A form with quick-add presets for common services (Netflix, Hulu, Crunchyroll, DashPass, Game Pass, iCloud+, Prime, Twitch, NBA League Pass, and more), monthly, yearly, or seasonal billing (for things like NBA League Pass), free trials with an end date, and an optional label so several subs of the same service (like multiple Twitch streamers) can be told apart.
+
+5. **Managing subscriptions.** The Subs tab lists everything grouped by category with monthly subtotals. Tapping one lets you edit it, duplicate it, pause or cancel it (so it stops counting toward spending), or delete it.
+
+6. **Testing.** 79 automated tests, including the cost math for seasonal plans and date checks such as leap years. Each feature was also tested in a phone-sized browser against the real database.
+
+7. **Updated the portfolio.** Added week 3 to the Artifact 5 progress note in `script.js`.
+
+## Next steps
+- Dashboard with monthly and yearly totals and spending by category
+- Calendar of upcoming renewals
+- Free-trials section with days left
+
+## Links
+- Live site: https://sorz-eight.vercel.app
+- Repo: https://github.com/Waleid23/sorz

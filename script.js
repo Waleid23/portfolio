@@ -62,7 +62,7 @@ const artifacts = [
     idea: "Make shared subscriptions easy to split, so everyone on a family or group plan knows what they owe.",
     link: ["https://sorz-eight.vercel.app", "https://github.com/Waleid23/sorz"],
     progress:
-      "Week 1 of 5: planned the project (PLAN.md, CLAUDE.md, LOG.md). Week 2 of 5 so far: scaffolded the Next.js app with TypeScript, Tailwind, ESLint, and Prettier; connected Supabase with secure keys kept out of git; and deployed it live on Vercel. Next up: the subscriptions database with row-level security, user accounts, and adding subscriptions.",
+      "Week 1 of 5: planned the project (PLAN.md, CLAUDE.md, LOG.md). Week 2 of 5: scaffolded the Next.js app with TypeScript, Tailwind, ESLint, and Prettier; connected Supabase with secure keys kept out of git; and deployed it live on Vercel. Week 3 of 5: built the database with row-level security so each user only sees their own data, user accounts (sign up, log in, log out), and the full subscription flow: add subscriptions with quick-add presets, monthly, yearly, or seasonal billing, free trials, and labels for several subs of the same service; see them grouped by category; and edit, duplicate, pause, cancel, or delete them. Designed for phones first and covered by 79 automated tests. Next up: a dashboard with monthly and yearly totals, a renewal calendar, and a free-trials section.",
     reflection: "",
   },
 ];
