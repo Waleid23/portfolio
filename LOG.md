@@ -197,3 +197,35 @@ To make sure the test would actually catch a problem, I also ran it with "Person
 ## Links
 - Live site: https://sorz-eight.vercel.app
 - Repo: https://github.com/Waleid23/sorz
+
+---
+
+# Build Log: Artifact 5 (Sorz) — Week 4 of 5
+
+**AI used:** Claude Code (in the terminal)
+
+## What I did this week
+
+1. **Renewal dates that stay correct.** The app works out each subscription's real next renewal, so a date in the past never shows. Bills on the 31st go Jan 31 → Feb 28 → Mar 31 without drifting, leap years work, and seasonal plans like NBA League Pass only renew once a season.
+
+2. **Home dashboard.** Shows what I'm spending this month and this year, a list of everything that renews in the next 7 days, and a bar chart of spending by category (Streaming, Gaming, Food Delivery, and so on).
+
+3. **Free trials.** Free trials don't count toward the totals until they turn paid; a line shows what they'd add. A free-trials section shows how many days are left, highlights trials ending in under 3 days, and asks about trials that already ended. Each trial has "Keep it" and "I cancelled it" buttons.
+
+4. **Calendar.** A month calendar with dots on renewal days. Tapping a day shows what renews, and arrows move between months.
+
+5. **Testing.** 132 automated tests, including the date math (month ends, leap years, daylight saving). Every feature was also tested in a phone-sized browser, in light and dark mode, against the real database. I also added a repeatable row-level security test (see Week 3 for how it works).
+
+6. **A problem I ran into.** Supabase pauses free projects after about a week without use, so the live site stopped loading data. I restored it from the Supabase dashboard; no data was lost.
+
+7. **Updated the portfolio.** Added week 4 to the Artifact 5 progress note in `script.js`.
+
+## Next steps
+- Split shared plans with friends and track who has paid
+- Renewal reminder emails
+- Final polish and a README with screenshots
+
+## Links
+- Live site: https://sorz-eight.vercel.app
+- Repo: https://github.com/Waleid23/sorz
+
