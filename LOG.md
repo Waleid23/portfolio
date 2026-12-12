@@ -229,3 +229,31 @@ To make sure the test would actually catch a problem, I also ran it with "Person
 - Live site: https://sorz-eight.vercel.app
 - Repo: https://github.com/Waleid23/sorz
 
+
+---
+
+# Build Log: Artifact 5 (Sorz) — Complete
+
+**AI used:** Claude Code (in the terminal)
+
+## What I did in week 5
+
+1. **Shared plans.** Split a subscription evenly or by custom amounts, see "Who owes you", and mark people as paid. "Paid" lasts until the next charge, then they owe again. Totals count only my share, with a switch to see the full price.
+
+2. **A new look.** I compared three layout drafts and picked a tile design for Home, then made every tab match it. Emojis were replaced by real brand logos (or a colored letter when there's no logo).
+
+3. **Polish.** 404 and error pages, pop-up save messages, an accessibility check with 0 problems, and a README with screenshots.
+
+4. **A change of plan.** I cut reminder emails and moved them to the stretch goals, because the point of the app is to check it yourself.
+
+5. **A bug found by real testing.** Signing up with my real email, the confirmation link said it didn't work even though the account was confirmed. It now says the email is confirmed and to log in.
+
+6. **Extras after the MVP.** The app can be installed on a phone's home screen and opens offline, and GitHub Actions checks the code on every push.
+
+7. **Tested on my phone.** Everything works, including installing it.
+
+8. **Updated the portfolio.** Set the Sorz card in `script.js` to Complete and replaced the progress note with the reflection.
+
+## Links
+- Live site: https://sorz-eight.vercel.app
+- Repo: https://github.com/Waleid23/sorz
