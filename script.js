@@ -64,6 +64,19 @@ const artifacts = [
     reflection:
       "I built Sorz on my own over five weeks: a phone-first app that tracks subscriptions and free trials, shows monthly and yearly spending and what renews next, and splits shared plans with friends so everyone knows what they owe. Writing the plan first (PLAN.md) kept each week focused, and when time got tight I cut reminder emails, because the point of the app is to check it yourself. Row-level security in the database means each person only ever sees their own data, and a repeatable test proves it, alongside 203 automated tests for the date and money math. Testing with a real email found a confusing confirmation message that I then fixed, and at the end I made it installable on a phone with offline support and automatic checks on GitHub. I learned that small, tested steps and real-world testing catch problems a plan can't.",
   },
+  {
+    // An extra project outside the five course artifacts.
+    extra: true,
+    title: "Hoopists",
+    status: "Complete",
+    summary: "An NBA trivia game: rank five real seasons by a stat, one player at a time.",
+    what:
+      "A basketball knowledge game and stats site. You're dealt five real NBA seasons since 1985, one at a time, and one stat like points per game, and you tap where each player ranks from 1 to 5. Knowing a player's career isn't enough; you have to know that season. It also has career stats for every NBA, ABA and BAA player since 1946-47 and side-by-side comparisons. Built with Next.js, TypeScript and Tailwind, with a Python data pipeline into SQLite, deployed on Vercel.",
+    idea: "Turn an old Streamlit stats project into a real, fun game that I can demo from a link.",
+    link: ["https://hoopists.vercel.app", "https://github.com/Waleid23/hoopists-app"],
+    reflection:
+      "I rebuilt an old Streamlit project of mine from scratch with Claude Code. The original called the NBA's stats site live, which turned out to block automated requests, so I switched to a public dataset and wrote a Python pipeline that cleans it into a database. That fixed a real bug along the way: players traded mid-season were being counted twice. The game's rounds are built and scored on the server so the answers never reach the browser, and 76 automated tests cover the data cleaning and the game rules. I went through several rounds of design mockups before picking the navy-and-gold, one-player-at-a-time layout, and changed the scoring when I noticed it didn't match what players expected to see. I learned that most of the work in a data project is getting the data right, and that testing my own app like a player catches things the code tests don't.",
+  },
 ];
 
 // ---------- Render cards ----------
@@ -74,7 +87,7 @@ artifacts.forEach((a, i) => {
   card.className = "card";
   card.type = "button";
   card.innerHTML = `
-    <span class="num">ARTIFACT ${String(a.number).padStart(2, "0")}</span>
+    <span class="num">${a.extra ? "EXTRA ARTIFACT" : `ARTIFACT ${String(a.number).padStart(2, "0")}`}</span>
     <h3></h3>
     <span class="status ${a.status === "Complete" ? "done" : ""}"></span>
     <p></p>
@@ -98,7 +111,7 @@ function setText(id, text, emptyMsg) {
 
 function openModal(i) {
   const a = artifacts[i];
-  document.getElementById("modal-num").textContent = `Artifact ${a.number}`;
+  document.getElementById("modal-num").textContent = a.extra ? "Extra artifact" : `Artifact ${a.number}`;
   document.getElementById("modal-title").textContent = a.title;
   const status = document.getElementById("modal-status");
   status.textContent = a.status;
