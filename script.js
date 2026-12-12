@@ -141,3 +141,102 @@ modal.addEventListener("click", (e) => {
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
+
+// ---------- Tools ----------
+// `mono: true` logos are one color and follow the light/dark theme.
+const DEVICON = "https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/";
+const SIMPLE = "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/";
+const tools = [
+  { name: "HTML", icon: DEVICON + "html5/html5-original.svg" },
+  { name: "CSS", icon: DEVICON + "css3/css3-original.svg" },
+  { name: "JavaScript", icon: DEVICON + "javascript/javascript-original.svg" },
+  { name: "Python", icon: DEVICON + "python/python-original.svg" },
+  { name: "Next.js", icon: SIMPLE + "nextdotjs.svg", mono: true },
+  { name: "Supabase", icon: DEVICON + "supabase/supabase-original.svg" },
+  { name: "Vercel", icon: SIMPLE + "vercel.svg", mono: true },
+  { name: "Git", icon: DEVICON + "git/git-original.svg" },
+  { name: "GitHub", icon: SIMPLE + "github.svg", mono: true },
+  { name: "Claude Code", icon: SIMPLE + "claude.svg", mono: true, color: "#D97757" },
+];
+
+const toolList = document.getElementById("tools");
+tools.forEach((t) => {
+  const li = document.createElement("li");
+  let icon;
+  if (t.mono) {
+    icon = document.createElement("span");
+    icon.style.setProperty("--icon", `url("${t.icon}")`);
+    if (t.color) icon.style.setProperty("--icon-color", t.color);
+    icon.className = "tool-icon mono";
+    icon.setAttribute("aria-hidden", "true");
+  } else {
+    icon = document.createElement("img");
+    icon.src = t.icon;
+    icon.alt = "";
+    icon.className = "tool-icon";
+    icon.loading = "lazy";
+  }
+  li.append(icon, t.name);
+  toolList.appendChild(li);
+});
+
+// ---------- Theme toggle ----------
+const root = document.documentElement;
+const themeBtn = document.getElementById("theme-toggle");
+
+function syncThemeIcon() {
+  const light = root.dataset.theme === "light";
+  themeBtn.innerHTML = light ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
+  themeBtn.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
+}
+themeBtn.addEventListener("click", () => {
+  const next = root.dataset.theme === "light" ? "dark" : "light";
+  if (next === "light") root.dataset.theme = "light";
+  else delete root.dataset.theme;
+  try { localStorage.setItem("theme", next); } catch (e) {}
+  syncThemeIcon();
+});
+syncThemeIcon();
+
+// ---------- Highlight the nav link for the section on screen ----------
+const navLinks = document.querySelectorAll(".nav-links a");
+const sectionObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach((link) =>
+        link.classList.toggle("active", link.dataset.section === entry.target.id)
+      );
+    });
+  },
+  { rootMargin: "-45% 0px -50% 0px" }
+);
+document.querySelectorAll("main section").forEach((s) => sectionObserver.observe(s));
+
+// ---------- Fade sections in as you scroll ----------
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        el.classList.add("visible");
+        revealObserver.unobserve(el);
+        // Once a card has faded in, give it back its normal hover transitions
+        if (el.classList.contains("card")) {
+          setTimeout(() => {
+            el.classList.remove("reveal", "visible");
+            el.style.transitionDelay = "";
+          }, 1100);
+        }
+      }
+    });
+  },
+  { threshold: 0.12 }
+);
+document.querySelectorAll(".reveal, .card").forEach((el, i) => {
+  if (el.classList.contains("card")) {
+    el.classList.add("reveal");
+    el.style.transitionDelay = `${(i % 3) * 80}ms`;
+  }
+  revealObserver.observe(el);
+});

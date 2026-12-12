@@ -3,56 +3,105 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>My GenAI Portfolio</title>
+  <title>Waleid Sami · Portfolio</title>
   <meta name="description" content="Portfolio of artifacts built in my generative AI class." />
+  <script>
+    // Apply the saved theme before the page paints (avoids a flash)
+    try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="nav">
-    <a href="#top" class="brand">Waleid Sami<span>.</span></a>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#artifacts">Artifacts</a>
+  <!-- Floating pill navbar -->
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Main">
+      <a href="#home" class="brand" aria-label="Home">W<span>S</span></a>
+      <div class="nav-links">
+        <a href="#home" data-section="home">Home</a>
+        <a href="#about" data-section="about">About</a>
+        <a href="#artifacts" data-section="artifacts">Artifacts</a>
+        <a href="#contact" data-section="contact">Contact</a>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme">
+        <i class="fa-solid fa-sun"></i>
+      </button>
     </nav>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <p class="eyebrow">Generative AI &middot; Fall Quarter 2026</p>
-      <h1>Building things <span class="accent">with AI</span>, one artifact at a time.</h1>
-      <p class="lead">
+  <!-- Social rail (desktop) -->
+  <aside class="social-rail" aria-label="Social links">
+    <a href="https://www.linkedin.com/in/waleidsami" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+    <a href="https://github.com/Waleid23" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+    <a href="mailto:waleidsami23@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+    <span class="rail-line"></span>
+  </aside>
+
+  <main>
+    <section id="home" class="hero">
+      <p class="eyebrow reveal">Generative AI &middot; Fall Quarter 2026</p>
+      <h1 class="reveal">Building things <span class="accent">with AI</span>, one artifact at a time.</h1>
+      <p class="lead reveal">
         This site holds everything I build this quarter. It starts as a single
         real card and grows into five finished projects by Week 10.
       </p>
-      <a class="btn" href="#artifacts">See the artifacts</a>
-    </section>
-
-    <section id="about" class="about">
-      <h2>About me</h2>
-      <div class="about-box">
-        <p>
-          Hi, I'm <strong>Waleid Sami</strong>. I'm a student studying
-          <strong>Computer Science</strong>, and I'm interested in
-          <strong>software development, technology, and building applications
-          that solve real-world problems</strong>. In this class I'm learning
-          how to describe what I want clearly enough for an AI to build it,
-          and how to notice when it misunderstands me.
-        </p>
+      <div class="hero-actions reveal">
+        <a class="btn btn-primary" href="#artifacts">See the artifacts</a>
+        <a class="btn btn-outline" href="#contact">Get in touch</a>
       </div>
     </section>
 
+    <section id="about" class="about">
+      <h2 class="reveal">About Me</h2>
+      <p class="about-text reveal">
+        Hi, I'm <strong>Waleid Sami</strong>. I'm a student studying
+        <strong>Computer Science</strong>, and I'm interested in
+        <strong>software development, technology, and building applications
+        that solve real-world problems</strong>. In this class I'm learning
+        how to describe what I want clearly enough for an AI to build it,
+        and how to notice when it misunderstands me.
+      </p>
+
+      <h3 class="tools-heading reveal">Tools I use</h3>
+      <ul class="tools reveal" id="tools"></ul>
+    </section>
+
     <section id="artifacts" class="artifacts">
-      <h2>Artifacts</h2>
-      <p class="muted">Click a card to see what it is and how it went.</p>
+      <h2 class="reveal">Artifacts</h2>
+      <p class="muted reveal">Click a card to see what it is and how it went.</p>
       <div id="card-grid" class="grid"></div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2 class="section-title reveal"><span>Let's Connect</span></h2>
+      <ul class="contact-list reveal">
+        <li>
+          <a href="mailto:waleidsami23@gmail.com">
+            <i class="fa-solid fa-envelope"></i>
+            <span>waleidsami23@gmail.com</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/waleidsami" target="_blank" rel="noopener">
+            <i class="fa-brands fa-linkedin"></i>
+            <span>LinkedIn</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/Waleid23" target="_blank" rel="noopener">
+            <i class="fa-brands fa-github"></i>
+            <span>GitHub</span>
+          </a>
+        </li>
+      </ul>
     </section>
   </main>
 
   <footer>
-    <p>&copy; <span id="year"></span> Waleid Sami &middot; Built with the help of an AI chat assistant.</p>
+    <p>&copy; <span id="year"></span> Waleid Sami &middot; Built with the help of AI.</p>
   </footer>
 
   <!-- Detail popup -->
