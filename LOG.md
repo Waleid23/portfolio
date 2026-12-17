@@ -257,3 +257,17 @@ To make sure the test would actually catch a problem, I also ran it with "Person
 ## Links
 - Live site: https://sorz-eight.vercel.app
 - Repo: https://github.com/Waleid23/sorz
+
+---
+
+# Demo video: Artifact 5 (Sorz)
+
+**AI used:** Claude Code (in the terminal)
+
+- Claude Code wrote two scripts in the Sorz repository's `demo/` folder. One records a walkthrough of the live app at phone size with Playwright. The other uses ffmpeg to add captions beside the recording and checks the length with ffprobe.
+- The video is 101 seconds long, with captions describing each screen.
+- Added the video link to the Artifact 5 card in `script.js`.
+
+## Links
+- Video: https://github.com/Waleid23/sorz/blob/main/demo/sorz-demo.mp4
+- Scripts: https://github.com/Waleid23/sorz/tree/main/demo

@@ -60,7 +60,11 @@ const artifacts = [
     what:
       "A subscription tracker web app that splits the cost of shared plans, like family or group subscriptions, between people. A solo 5-week moonshot project, with show and tell on Dec 7. Built with Next.js, Supabase, and Vercel.",
     idea: "Make shared subscriptions easy to split, so everyone on a family or group plan knows what they owe.",
-    link: ["https://sorz-eight.vercel.app", "https://github.com/Waleid23/sorz"],
+    link: [
+      "https://sorz-eight.vercel.app",
+      "https://github.com/Waleid23/sorz",
+      "https://github.com/Waleid23/sorz/blob/main/demo/sorz-demo.mp4",
+    ],
     reflection:
       "I built Sorz on my own over five weeks: a phone-first app that tracks subscriptions and free trials, shows monthly and yearly spending and what renews next, and splits shared plans with friends so everyone knows what they owe. Writing the plan first (PLAN.md) kept each week focused, and when time got tight I cut reminder emails, because the point of the app is to check it yourself. Row-level security in the database means each person only ever sees their own data, and a repeatable test proves it, alongside 203 automated tests for the date and money math. Testing with a real email found a confusing confirmation message that I then fixed, and at the end I made it installable on a phone with offline support and automatic checks on GitHub. I learned that small, tested steps and real-world testing catch problems a plan can't.",
   },
